@@ -2,21 +2,18 @@
   "title": "Nonexistence of open sets of regular 3-periodic orbits in smooth positively curved planar Minkowski billiards",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publication_date": "2026-12-18",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485",
-      "affiliations": []
+      "orcid": "0009-0009-2486-2485"
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669",
-      "affiliations": []
+      "orcid": "0009-0008-3096-1669"
     }
   ],
-  "affiliations": [],
   "description": "For a bounded strictly convex planar domain and a smooth strictly convex reversible Minkowski norm, suppose that the table boundary and the dual unit oval are smooth with everywhere positive curvature. The regular fixed set of the third billiard iterate has empty interior. An open family would give six alternating analytic contact germs determined locally by fourth jets. Reflection along the leaves of their intrinsic differential fields forces algebraicity. The resulting curves are pairwise distinct within each parity. Ramification at equal tangent directions and the simultaneous monodromy of line intersections force all six curves to be cubics. A trace identity excludes the case of moving tangencies alone. A stationary branch forces degree two over a marked triple, whereas the two cubic splitting fields on a common generic line require degree four.",
   "keywords": [
     "Minkowski billiards",

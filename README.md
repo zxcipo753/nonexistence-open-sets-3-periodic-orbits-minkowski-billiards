@@ -1,6 +1,6 @@
 # Nonexistence of open sets of regular 3-periodic orbits in smooth positively curved planar Minkowski billiards
 
-Qian Peng and Peiwei Wu · December 18, 2026 · 1.0.0
+Qian Peng and Peiwei Wu · December 18, 2026 · v1.1.0
 
 Correspondence: Qian Peng, qianpeng@student.unimelb.edu.au
 
@@ -37,7 +37,7 @@ a fresh Python environment:
 
 ```sh
 python3 -m pip install sympy==1.14.0 python-flint==0.9.0
-python3 -Bu verify.py
+python3 -B verify.py
 ```
 
 If a system Python lacks the dependencies, the script can retry with a
@@ -47,27 +47,44 @@ coefficients, no random samples, no network and no input files. Run with
 assertions enabled. A failed assertion or missing dependency gives a nonzero
 exit status. A successful run prints `PASS` lines and exits with status 0.
 
+With no `--only` option the script runs both the manuscript checks and a
+separate algebra calculation.
+
+### Manuscript supplement
+
+- `--only folds` runs the full manuscript supplement. It includes the group
+  checks, the cyclic-word enumeration under the stated exclusions, and
+  selected action, projection, quadratic, fold-response, cusp, trace and
+  cubic identities from Sections 5–10. It checks both components of
+  `X(-s/2) - X(s)` and tangency, then factors the homogenized example at
+  infinity and verifies the three simple points `[0:1:0]`, `[3:2:0]` and
+  `[3:-2:0]`.
 - `--only groups` checks the off-graph orbit and enumerates all 60 subgroups
   of the product of two symmetric groups on three letters. For the eight
   subgroups surjective on both factors it tests all nine mark pairs and
   checks for a one-sided transposition in either factor.
-- `--only folds` includes the group checks, the cyclic-word enumeration
-  under the stated exclusions, and selected action, projection, quadratic,
-  fold-response, cusp, trace and cubic identities from Sections 5–10.
-- `--only horizontal` runs a separate moving-frame calculation. In the
-  variable order `(m, n, z, F, x, y, psi, X, M)`, `frame()` checks the
-  coordinate substitutions and `horizontal()` solves successive rows of
-  the commutator `[S,T] - A T + G S` by rational arithmetic. The first
-  eight components vanish. The ninth reduced numerator has 314100 terms
-  and multidegree `(7, 8, 15, 4, 13, 12, 4, 3, 2)`.
 
-With no `--only` option all checks run. These computations do not verify
-the geometric arguments or prove nonexistence. In particular, enumeration
-does not derive the geometric exclusions or the inertia actions. A nonzero
-commutator component does not exclude a family in its zero set.
+These computations do not verify the geometric arguments or prove
+nonexistence. In particular, enumeration does not derive the geometric
+exclusions or the inertia actions.
+
+### Separate algebra calculation
+
+`--only horizontal` checks the internal consistency of a moving-frame
+calculation outside the manuscript supplement. `frame()` checks coordinate
+substitutions. In `horizontal()`, the tuples `across` and `along` give the
+coefficients of the derivations `S` and `T` in the variable order
+`(m, n, z, F, x, y, psi, X, M)`. The calculation takes place over the
+rational function field in these variables, where all denominators and
+pivots used in division are nonzero. With `A = amp` and `G = total`, it
+solves successive rows of `[S,T] - A T + G S`. The first eight components
+vanish. The ninth reduced numerator has 314100 terms and multidegree
+`(7, 8, 15, 4, 13, 12, 4, 3, 2)`. This does not exclude a family in its
+zero set.
 
 ## Citation and license
 
-`CITATION.cff` lists the preferred manuscript citation. `.zenodo.json`
-contains the descriptive metadata. The package is distributed under the
-MIT license in `LICENSE`.
+`CITATION.cff` lists the preferred citation with the Zenodo concept DOI
+`10.5281/zenodo.25370619` (all releases). `.zenodo.json` contains the
+descriptive metadata. The package is distributed under the MIT license
+in `LICENSE`.

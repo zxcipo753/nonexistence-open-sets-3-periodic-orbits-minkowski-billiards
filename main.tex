@@ -115,22 +115,39 @@ theorem of Glutsyuk and Matveev \cite{GM} illustrates. Second, the
 empty-interior results of Albers and Tabachnikov \cite[Theorem~5]{AT}
 for periods three and four concern a planar symplectic billiard on a
 single curve, with strict convexity for period four; see also Sharipova
-\cite{Sharipova}. A Minkowski triangle
-gives \emph{six} alternating contacts on two ovals. For the general
-correspondence between the two dynamics see Albers, Chavez Caliz and
-Tabachnikov \cite{ACT}.
+\cite{Sharipova}.
+
+A Minkowski triangle gives \emph{six} alternating contacts on two ovals.
+For a pair of smooth strictly convex closed planar curves, Albers,
+Lander and Westermann \cite[\S6, Theorem~6.1]{ALW} prove the existence
+of a $2k$-periodic symplectic billiard trajectory for each $k\ge2$,
+including $2k=6$. This asserts neither least period nor an open family.
+Albers, Chavez Caliz and Tabachnikov \cite[\S3.2]{ACT} formulate the
+Minkowski map for two hypersurfaces. Their square-root assertion
+\cite[Theorem~3]{ACT} assumes that the hypersurfaces coincide.
+Jenkinson Alvarez \cite[Theorem~1.1]{JA} characterizes pairs with
+negative semidefinite fixed-endpoint Hessian on every finite physical
+alternating orbit segment, whereas we study the cyclic Hessian on a
+local family.
 
 In \cite[Theorems~1 and~2]{WP} we constructed smooth Minkowski
 billiards with open sets of higher-period states. The planar example
 of least period nine has two curved and seven flat contacts on a smooth
-convex table. Theorem~\ref{thm:main} shows that at
-period three such a construction is impossible when both ovals have
-positive curvature. In \cite[Theorem~3]{WP} we proved a measure-zero
-result for triangles under a near-Euclidean hypothesis. That paper also
-gives a local determination of the six contact germs by fourth jets at almost every
-orbit of an open triangular family. We include the local argument needed
-here. Our purpose is to remove the proximity restriction for the
-empty-interior question.
+convex table. For triangles, \cite[Theorem~3]{WP} gives a measure-zero
+result under a near-Euclidean hypothesis. The obstruction for arbitrary
+periods in \cite[Theorem~4]{WP} requires algebraic initial patches and
+rational propagation, not merely finitely many choices of the contacts.
+
+For positively curved planar ovals, \cite[\S14, Theorem~5]{WP} gives
+fourth-jet determination of the six germs at almost every orbit of an
+open triangular family. For a residual set of choices of either oval,
+the triangular set has area zero for every choice of the other.
+The reduction in
+\cite[\S14, Corollary~2]{WP} is conditional: positive area for one pair
+would give an open family for arbitrarily close pairs. We include the
+local jet argument needed here and do not use that reduction.
+Theorem~\ref{thm:main} excludes open triangular families for every pair
+in the stated class, without a proximity or genericity assumption.
 We found no earlier result of this scope in the sources examined.
 
 \subsection{Outline of the proof}
@@ -283,6 +300,15 @@ empty interior. Removing their union proves the lemma.
 \end{proof}
 
 \subsection{The differential system}
+For five complex analytic mirrors, V.~Jandhyala
+\cite[\S7.2, Lemma~7.1 and sequel]{Jandhyala} uses binary quartics on
+the Hessian kernel to recover fourth derivatives from third jets, then
+constructs commuting rational vector fields on jet space and proves
+dominance of the projections to pairs of jet models. We use the same
+method for six contacts: binary quintics recover fifth derivatives from
+fourth jets. Lemma~\ref{lem:ordinary} supplies the independence of
+opposite parameters in the smooth setting.
+
 Call the subpatch in Lemma~\ref{lem:ordinary} ordinary. Use graph
 abscissas in generic axes for the six curve parameters. At a point of
 the patch choose a four-dimensional coordinate complement to the
@@ -822,13 +848,16 @@ on this open has dimension $d_U$. The condition $k=t$ makes the tangent
 of $U$ a member of that family, hence cuts the dimension to at most
 $d_U-1$ by dominance of its tangent-line map (the choices of $Y$ over
 the line are finite). We can also avoid the single position $Y$ on
-each line. Lift back to nearby $D$ by smoothness of the position
-incidence. This use of specialization does not assume irreducibility
-for the special family of tangents.
+each line. Base change of the smooth position map of $U$ to the family
+of lines lets us lift to nearby $D$ without assuming irreducibility
+over a special pencil.
 
-If $U$ is algebraic, $YZU$ selects a finite sheet over $Y,Z$. At a
-generic limiting line for nonalgebraic $Y$ every intersection is
-ordinary, transverse and different from $Y$. For algebraic $Y$ a
+For algebraic $U$, take the closure of the selected finite sheet of
+$YZU$ in the product of the $Y,Z$ base with the projective normalization
+of the curve of $U$; properness gives a limit after a possible finite
+base change, and we then restrict to the transverse or residual local
+factor. At a generic limiting line for nonalgebraic $Y$ every intersection
+is ordinary, transverse and different from $Y$. For algebraic $Y$ a
 general tangent avoids any fixed exceptional point, including points
 at infinity: a pencil has affine-linear intercept in the slope, whereas
 $(\Pi_t Y)'=-Y^1$ is nonconstant. Two arcs with the same moving tangent
@@ -839,9 +868,7 @@ root, Taylor expansion of $\Pi_r(U-Y)=0$ in the slope of that curve gives
 \begin{equation}\label{eq:coalescing}
                b=2g_0D+O(D^2),\qquad k-t=2D+O(D^2).
 \end{equation}
-These alternatives exhaust the limits on the selected finite cover,
-by dominance over $Y,Z$ and specialization on its normalization. One
-can take the initial states general and perturb the paths in higher
+One can take the initial states general and perturb the paths in higher
 orders within the incidence. Only the indicated leading terms are used.
 
 In every case $\iota$ has finite nonzero limit and $j\to1$. For small
@@ -1049,18 +1076,21 @@ $c_\epsilon|_*=-g_*$. Hence $V_t|_*=0$ and
 \[
                     \Pi_t\dot V_*=c_*\ne0.
 \]
-Choose a component $P$ of $V$ with $P_\parallel$ a unit, using a
-finite slope chart for the tangent. The slope $v$ is regular since
-it is the direction of $\partial_\parallel V$. The rank-one identity
-for position and slope gives
+Choose a component $P$ of $V$ with $P_\parallel$ a unit. Throughout,
+if a limiting slope has a pole we pass to a local chart of $\mathbf P^1$
+\emph{before} differentiating, using $1/v$ here or the fixed matrix of
+Section~\ref{sec:cusp} for $\ell$. Write $\xi$ for the coordinate of
+the direction of $\partial_\parallel V$ in a regular chart. The rank-one
+identity for position and direction gives
 \[
       \left(\partial_\epsilon-
-        \frac{P_\epsilon}{P_\parallel}\partial_\parallel\right)v=0.
+        \frac{P_\epsilon}{P_\parallel}\partial_\parallel\right)\xi=0.
 \]
-If $\dot v_*=0$, the derivative of a first positive-order term in $v$
+If $\dot\xi_*=0$, the derivative of a first positive-order term in $\xi$
 could not be balanced by the second term, whose multiplier is regular.
-Thus $v$ would be annihilated by both derivations identically, contrary
-to the original germ. We have $\dot v_*\ne0$. Repeated application of
+Thus $\xi$ would be annihilated by both derivations identically, contrary
+to the original germ. Hence the limiting direction varies, so at the
+generic point $v_*$ is finite and $\dot v_*\ne0$. Repeated application of
 $(\partial_\parallel v)^{-1}\partial_\parallel$ recovers regular
 intrinsic jets, and $h_{5*}(v_*-t)\ne0$ by the displayed projection.
 
@@ -1159,6 +1189,11 @@ An intersection on a line through a finite point with varying direction
 cannot escape to infinity: its direction would have to be one of the
 finitely many points of the fixed curve at infinity. We work throughout
 at general points of each divisor component separately.
+
+Before extending the direction field, the product assertion below is
+Entin's sectional monodromy theorem \cite[Theorem~2]{Entin} applied to
+the union of the curves, which is reflexive in characteristic zero.
+We give the inertia argument to include the base change in $t$ alone.
 
 \begin{lemma}[Monodromy of the line sections]\label{lem:monodromy}
 The $n$ intersections of a nonlinear irreducible plane curve of degree
@@ -1632,7 +1667,8 @@ proved. Since
           [e_s,X(u)-X(s)]=(u-s)^2(2u+s)/3,
 \]
 the third point on the tangent has parameter $-s/2$ and
-$\tau_X=-3s^2/4$. Summing \eqref{eq:change} and using \eqref{eq:trace}
+$X(-s/2)-X(s)=\tau_X e_s$ with $\tau_X=-3s^2/4$.
+Summing \eqref{eq:change} and using \eqref{eq:trace}
 yields $\sum_Z 1/a=3/\tau_X$.
 
 Let $F_Z$ be a fixed affine equation for $C_Z$. The three roots in
@@ -1652,11 +1688,13 @@ uses the second coordinate the restriction has degree nine, which the
 square cannot cancel. Otherwise its degree is at most six. This excludes
 the case without stationary events.
 
-The pole count cannot be omitted. The irreducible cubic
-$(x+1)y^2-4x^3/9=0$, for example, restricts on $X(s)$ to $4s^8/9$.
-It has two points at infinity, and is irreducible because $x^3/(x+1)$
-is not a square in $\C(x)$. Thus degree eight is possible for an
-arbitrary cubic, but not for one in Lemma~\ref{lem:normalform}.
+The pole count cannot be omitted. For example, let
+$G(x,y,w)=(x+w)y^2-4x^3/9$. The affine cubic $G(x,y,1)=0$ is
+irreducible because $x^3/(x+1)$ is not a square in $\C(x)$, and
+$G(X(s),1)=4s^8/9$. Since $9G(x,y,0)=x(3y-2x)(3y+2x)$, it has
+three distinct points at infinity, $[0:1:0]$ and $[3:\pm 2:0]$.
+Thus degree eight is possible for an arbitrary cubic, but not for one
+in Lemma~\ref{lem:normalform}.
 
 \subsection{Two splitting fields on one line}
 For the other case we first compute a degree without making any
@@ -1712,15 +1750,15 @@ regular open patch.
 \end{proof}
 
 \section*{Verification supplement}
-The script \texttt{verify.py} checks selected fold, cusp and cubic
-identities by exact arithmetic. It enumerates the words allowed by
+The command \texttt{python3 -B verify.py --only folds} checks selected
+fold, cusp and cubic identities by exact arithmetic, including the
+residual displacement and the three points at infinity in the example.
+It enumerates the words allowed by
 Section~\ref{sec:algebraicity} and all $60$ subgroups of $S_3\times S_3$,
 testing all nine mark pairs for each of the eight subgroups surjective
 on both factors. Only the product among these eight admits a one-sided
-transposition. An auxiliary moving-frame computation checks eight zero
-commutator components and the size and multidegree of the ninth numerator.
-The proof does not depend on these checks. They do not verify the
-geometric arguments or the nonexistence theorem.
+transposition. The proof does not depend on these checks. They do not
+verify the geometric arguments or the nonexistence theorem.
 
 \section*{Author contributions and AI disclosure}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
@@ -1728,9 +1766,15 @@ Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical 
 \clearpage
 \begin{thebibliography}{99}
 \small
+\setlength{\parskip}{0pt}
+\setlength{\itemsep}{2pt}
 \bibitem{ACT} P. Albers, A. Chavez Caliz and S. Tabachnikov,
 Symplectic billiards as Minkowski billiards, preprint (2026),
 \href{https://arxiv.org/abs/2607.05986}{arXiv:2607.05986}.
+
+\bibitem{ALW} P. Albers, F. Lander and J. M. Westermann,
+Symplectic billiards for pairs of polygons, preprint (2026),
+\href{https://arxiv.org/abs/2402.12244v2}{arXiv:2402.12244v2}.
 
 \bibitem{AT} P. Albers and S. Tabachnikov,
 \href{https://doi.org/10.1016/j.aim.2018.05.037}{Introducing symplectic billiards},
@@ -1739,6 +1783,10 @@ Symplectic billiards as Minkowski billiards, preprint (2026),
 \bibitem{AO} S. Artstein-Avidan and Y. Ostrover,
 \href{https://doi.org/10.1093/imrn/rns216}{Bounds for Minkowski billiard trajectories in convex bodies},
 \emph{Int. Math. Res. Not. IMRN} (2014), no.~1, 165--193.
+
+\bibitem{Entin} A. Entin,
+\href{https://doi.org/10.1093/imrn/rnz120}{Monodromy of hyperplane sections of curves and decomposition statistics over finite fields},
+\emph{Int. Math. Res. Not. IMRN} (2021), no.~14, 10409--10441.
 
 \bibitem{Fierobe} C. Fierobe,
 \href{https://doi.org/10.1007/s11856-024-2712-z}{On projective billiards with open subsets of triangular orbits},
@@ -1777,6 +1825,16 @@ curvature}, \emph{J. Eur. Math. Soc.} \textbf{23} (2021), 995--1049.
 operator on manifolds with boundary},
 \emph{Funct. Anal. Appl.} \textbf{14} (1980), 98--106.
 
+\bibitem{Jandhyala} V. Jandhyala,
+No five-reflective complex analytic planar billiards, and Ivrii's
+conjecture for period five, preprint (2026),
+\href{https://hexagonmath.org/pdf/2612.01865v1}{Hexagon 2612.01865v1},
+\href{https://doi.org/10.5281/zenodo.25166118}{10.5281/zenodo.25166118}.
+
+\bibitem{JA} R. Jenkinson Alvarez,
+Variational rigidity for alternating symplectic billiards, Zenodo (2026),
+\href{https://doi.org/10.5281/zenodo.23206923}{10.5281/zenodo.23206923}.
+
 \bibitem{MZ} S. Merenkov and V. Zharnitsky,
 \href{https://doi.org/10.1088/0951-7715/25/7/1947}{Hausdorff dimension of three-period orbits in Birkhoff billiards},
 \emph{Nonlinearity} \textbf{25} (2012), 1947--1954.
@@ -1803,7 +1861,7 @@ operator on manifolds with boundary},
 
 \bibitem{WP} P. Wu and Q. Peng,
 Open sets of periodic orbits in smooth Minkowski billiards,
-Zenodo (2026), concept DOI:
+Zenodo preprint (2026), concept DOI:
 \href{https://doi.org/10.5281/zenodo.25246095}{10.5281/zenodo.25246095}.
 \end{thebibliography}
 \end{document}

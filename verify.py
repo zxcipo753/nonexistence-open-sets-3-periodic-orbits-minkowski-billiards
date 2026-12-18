@@ -315,16 +315,29 @@ def algebraic():
     curve = sp.Matrix([param**2, 2*param**3/3])
     position = curve.subs(param, slope)
     check_zero(det(chord, curve-position)-(param-slope)**2*(2*param+slope)/3)
-    shift = (curve.subs(param, -slope/2)-position)[0]
+    residual_point = curve.subs(param, -slope/2)
+    displacement = residual_point-position
+    expected = -3*slope**2*chord/4
+    assert displacement == expected, f'Wrong residual displacement: {displacement} != {expected}'
+    check_zero(det(chord, displacement))
+    shift = displacement[0]
     check_zero(-2*slope*3/shift-8/slope)
     first, second, third, fourth, fifth, sixth = sp.symbols('A B C D E G')
     restriction = ((first*position[0]+second*position[1]+third)**2
                    -(fourth*position[0]+fifth*position[1]+sixth)**3).expand()
     check_zero(restriction.coeff(slope, 9)+8*fifth**3/27)
     assert sp.degree(restriction.subs(fifth, 0), slope) == 6
-    counterexample = (position[0]+1)*position[1]**2-4*position[0]**3/9
-    check_zero(counterexample-4*slope**8/9)
-    print('PASS stationary sign, cusp jet, inverse trace, residual root and degrees 8 vs 9 or <=6')
+    abscissa, ordinate, homogenizer = sp.symbols('x y w')
+    example = sp.Poly((abscissa+1)*ordinate**2-4*abscissa**3/9, abscissa, ordinate)
+    check_zero(example(*position)-4*slope**8/9)
+    print('PASS stationary sign, cusp jet, inverse trace, residual displacement and degrees 8 vs 9 or <=6')
+    infinity = 9*example.homogenize(homogenizer).eval(homogenizer, 0)
+    check_zero(infinity.as_expr()-abscissa*(3*ordinate-2*abscissa)*(3*ordinate+2*abscissa))
+    _, factors = infinity.factor_list()
+    assert len(factors) == 3 and all(factor.total_degree() == power == 1 for factor, power in factors)
+    for point in ((0, 1), (3, 2), (3, -2)):
+        check_zero(infinity(*point))
+    print('PASS homogenized cubic: three simple points at infinity [0:1:0], [3:2:0], [3:-2:0]')
 
 
 def stabilizers():
@@ -418,7 +431,9 @@ def subgroups():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workers', type=int, choices=(1,), default=1)
-    parser.add_argument('--only', choices=('horizontal', 'folds', 'groups'))
+    parser.add_argument('--only', choices=('horizontal', 'folds', 'groups'),
+                        help='folds: manuscript checks including groups; groups: permutations only; '
+                             'horizontal: separate moving-frame calculation (default: run all)')
     args = parser.parse_args()
     if args.only in (None, 'folds'):
         words()
